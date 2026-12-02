@@ -1,0 +1,90 @@
+
+Strategy PATTERN
+
+interface PaymentStrategy {
+    void pay(double amount);
+}
+
+class UpiPayment implements PaymentStrategy {
+
+    @Override
+    public void pay(double amount) {
+        System.out.println(
+            "Paid Rs." + amount + " using UPI");
+    }
+}
+
+class CreditCardPayment
+        implements PaymentStrategy {
+
+    @Override
+    public void pay(double amount) {
+        System.out.println(
+            "Paid Rs." + amount +
+            " using Credit Card");
+    }
+}
+
+class PaypalPayment
+        implements PaymentStrategy {
+
+    @Override
+    public void pay(double amount) {
+        System.out.println(
+            "Paid Rs." + amount +
+            " using PayPal");
+    }
+}
+
+class PaymentService {
+
+    private PaymentStrategy strategy;
+
+    public PaymentService(
+            PaymentStrategy strategy) {
+
+        this.strategy = strategy;
+    }
+
+    public void makePayment(
+            double amount) {
+
+        strategy.pay(amount);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        PaymentStrategy strategy =
+                new UpiPayment();
+
+        PaymentService service =
+                new PaymentService(strategy);
+
+        service.makePayment(1000);
+
+        strategy =
+                new CreditCardPayment();
+
+        service =
+                new PaymentService(strategy);
+
+        service.makePayment(2000);
+    }
+}
+
+Structure
+             PaymentStrategy
+                    |
+      ----------------------------
+      |             |            |
+    UPI          Card        PayPal
+      |
+      |
+PaymentService (Context)
+
+Why is it called Strategy?
+
+Because each class represents a different strategy (algorithm) for doing the same task.

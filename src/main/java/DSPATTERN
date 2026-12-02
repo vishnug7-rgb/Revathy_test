@@ -1,0 +1,90 @@
+
+COMMAND DESIGN PATTERN
+Button saveButton = new Button(new SaveCommand());
+Button deleteButton = new Button(new DeleteCommand());
+Button printButton = new Button(new PrintCommand());
+
+saveButton.click();
+deleteButton.click();
+printButton.click();
+
+Output:
+
+Saving data...
+Deleting data...
+Printing document...
+
+
+OBSERVER DESIGN PATTERN
+PRODUCER
+@Service
+public class OrderService {
+
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
+
+    public void createOrder() {
+
+        System.out.println("Order Created");
+
+        kafkaTemplate.send(
+                "order-created",
+                "Order #1001 Created");
+    }
+}
+
+Consumer 1 (Email Service)
+@Component
+public class EmailConsumer {
+
+    @KafkaListener(
+        topics = "order-created",
+        groupId = "email-group")
+    public void consume(String message) {
+
+        System.out.println(
+            "Sending Email : " + message);
+    }
+}
+
+Consumer 2 (SMS Service)
+@Component
+public class SmsConsumer {
+
+    @KafkaListener(
+        topics = "order-created",
+        groupId = "sms-group")
+    public void consume(String message) {
+
+        System.out.println(
+            "Sending SMS : " + message);
+    }
+}
+
+Consumer 3 (Audit Service)
+@Component
+public class AuditConsumer {
+
+    @KafkaListener(
+        topics = "order-created",
+        groupId = "audit-group")
+    public void consume(String message) {
+
+        System.out.println(
+            "Audit Log : " + message);
+    }
+}
+
+Flow
+Order Created
+      |
+      v
+Kafka Topic (order-created)
+      |
+      +--> Email Consumer
+      |
+      +--> SMS Consumer
+      |
+      +--> Audit Consumer
+
+All consumers get notified automatically.

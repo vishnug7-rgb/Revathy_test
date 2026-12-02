@@ -1,0 +1,16 @@
+Real Spring Example
+Spring Batch
+Step Execution Flow:
+open()
+read()
+process()
+write()
+close()
+
+Spring controls the flow, developers implement logic.
+
+Servlet Framework
+service()
+   |
+   +--> doGet()
+   +--> doPost()

@@ -1,0 +1,194 @@
+
+Iterator Design Pattern Solution
+Real Java Example
+
+Java already provides Iterator:
+
+List<String> list = new ArrayList<>();
+
+Iterator<String> it = list.iterator();
+
+while(it.hasNext()) {
+    System.out.println(it.next());
+}
+
+Real-Life Example
+
+Think of a TV remote channel list:
+
+Channel 1 → Channel 2 → Channel 3 → Channel 4
+
+Mediator Design Pattern:
+
+interface ChatMediator {
+    void sendMessage(String message, User user);
+}
+
+User (Colleague)
+abstract class User {
+
+    protected ChatMediator mediator;
+    protected String name;
+
+    public User(ChatMediator mediator, String name) {
+        this.mediator = mediator;
+        this.name = name;
+    }
+
+    public abstract void send(String message);
+    public abstract void receive(String message);
+}
+
+Concrete User
+class ChatUser extends User {
+
+    public ChatUser(ChatMediator mediator, String name) {
+        super(mediator, name);
+    }
+
+    @Override
+    public void send(String message) {
+        System.out.println(name + " sends: " + message);
+        mediator.sendMessage(message, this);
+    }
+
+    @Override
+    public void receive(String message) {
+        System.out.println(name + " receives: " + message);
+    }
+}
+
+Concrete Mediator (Chat Room)
+import java.util.ArrayList;
+import java.util.List;
+
+class ChatRoom implements ChatMediator {
+
+    private List<User> users = new ArrayList<>();
+
+    public void addUser(User user) {
+        users.add(user);
+    }
+
+    @Override
+    public void sendMessage(String message, User sender) {
+
+        for (User user : users) {
+
+            if (user != sender) {
+                user.receive(message);
+            }
+        }
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        ChatRoom chatRoom = new ChatRoom();
+
+        User u1 = new ChatUser(chatRoom, "Alice");
+        User u2 = new ChatUser(chatRoom, "Bob");
+        User u3 = new ChatUser(chatRoom, "Charlie");
+
+        chatRoom.addUser(u1);
+        chatRoom.addUser(u2);
+        chatRoom.addUser(u3);
+
+        u1.send("Hello everyone!");
+    }
+}
+
+Simple Explanation
+Users do not talk directly
+All communication goes through ChatRoom (Mediator)
+Mediator controls message flow
+
+Mediator Pattern is a behavioral design pattern where a central object (mediator) handles communication between multiple objects, as seen in chat applications where all users communicate via a chat room instead of directly.
+
+
+Memento Design Pattern
+
+Memento Pattern is a Behavioral Design Pattern that captures and restores an object’s previous state without exposing its internal structure.
+
+Real-Life Example
+Undo in Notepad / Word
+Type text → Save state → Edit → Undo → Restore old state
+
+You can go back to a previous version.
+
+Visitor Pattern:-
+Step 1: Visitor Interface
+interface Visitor {
+    void visit(Book book);
+    void visit(Electronics electronics);
+}
+
+Step 2: Element Interface
+interface Item {
+    void accept(Visitor visitor);
+}
+
+Book
+class Book implements Item {
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+}
+
+class Electronics implements Item {
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+}
+
+Step 4: Concrete Visitor (Tax Calculation)
+class TaxVisitor implements Visitor {
+
+    public void visit(Book book) {
+        System.out.println("Book tax = 5%");
+    }
+
+    public void visit(Electronics electronics) {
+        System.out.println("Electronics tax = 18%");
+    }
+}
+
+Step 5: Client
+public class Main {
+
+    public static void main(String[] args) {
+
+        Item book = new Book();
+        Item electronics = new Electronics();
+
+        Visitor taxVisitor = new TaxVisitor();
+
+        book.accept(taxVisitor);
+        electronics.accept(taxVisitor);
+    }
+}
+
+Structure
+        Visitor
+       /      \
+  Book       Electronics
+      \        /
+       accept(visitor)
+       
+ Key Idea
+
+Instead of adding logic inside classes:
+
+Book → tax logic
+Electronics → tax logic
+
+We move logic outside:
+
+TaxVisitor → handles all logic
+taxvistor will accept books
+taxvistor will accept electronics
+

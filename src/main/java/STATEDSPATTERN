@@ -1,0 +1,81 @@
+State Pattern
+Step 1: State Interface
+interface State {
+    void action();
+}
+Step 2: Concrete States
+No Coin State
+class NoCoinState implements State {
+
+    public void action() {
+        System.out.println("Insert coin first");
+    }
+}
+Has Coin State
+class HasCoinState implements State {
+
+    public void action() {
+        System.out.println("Select item");
+    }
+}
+Dispensed State
+class DispensedState implements State {
+
+    public void action() {
+        System.out.println("Item dispensed");
+    }
+}
+Step 3: Context Class
+class VendingMachine {
+
+    private State state;
+
+    public void setState(State state) {
+        this.state = state;
+    }
+
+    public void request() {
+        state.action();
+    }
+}
+Step 4: Client
+public class Main {
+
+    public static void main(String[] args) {
+
+        VendingMachine machine =
+                new VendingMachine();
+
+        machine.setState(new NoCoinState());
+        machine.request();
+
+        machine.setState(new HasCoinState());
+        machine.request();
+
+        machine.setState(new DispensedState());
+        machine.request();
+    }
+}
+Output
+Insert coin first
+Select item
+Item dispensed
+Structure
+        State Interface
+               |
+   -------------------------
+   |           |           |
+NoCoin     HasCoin     Dispensed
+
+               |
+               v
+        VendingMachine (Context)
+        
+        
+        
+State vs Strategy (Very Important Interview Question)
+State Pattern	Strategy Pattern
+Behavior depends on internal state	Behavior chosen by client
+State changes automatically	Strategy is manually selected
+Example: Vending Machine	Example: Payment methods
+Focus on lifecycle	Focus on algorithm selection
